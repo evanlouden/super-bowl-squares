@@ -38,5 +38,8 @@ jobs:
           ruby-version: '3.4'
           bundler-cache: true
 
+      - name: Prepare test database
+        run: bin/rails db:prepare
+
       - name: Run RSpec
         run: bundle exec rspec
