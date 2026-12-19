@@ -351,6 +351,7 @@ DEPENDENCIES
   devise (~> 5.0)
   hotwire-livereload (~> 2.1)
   jsbundling-rails
+  json (< 3)
   mailgun-ruby (~> 1.4)
   pg (~> 1.6)
   pry-rails (~> 0.3.11)
