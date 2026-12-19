@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-ruby "3.4.7"
+ruby "~> 3.4.0"
 
 gem "cssbundling-rails"
 gem "devise", "~> 5.0"
@@ -13,7 +13,7 @@ gem "redis", ">= 4.0.1"
 gem "sprockets-rails"
 gem "stimulus-rails"
 gem "turbo-rails"
-gem "view_component", "~> 4.5"
+gem "view_component", "~> 4.12"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
