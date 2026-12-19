@@ -2,6 +2,9 @@ source "https://rubygems.org"
 
 ruby "~> 3.4.0"
 
+# Rails 7.1 passes the removed `quirks_mode` keyword to JSON 3.x.
+gem "json", "< 3"
+
 gem "cssbundling-rails"
 gem "devise", "~> 5.0"
 gem "jsbundling-rails"
