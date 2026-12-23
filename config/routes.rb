@@ -14,7 +14,8 @@ Rails.application.routes.draw do
   resources :payments, only: [:edit, :update]
   resources :scores
   resources :squares, only: [:update]
-  resources :users
+  resources :users, only: [:show]
+  resource :profile, only: [:edit, :update], controller: "users"
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.

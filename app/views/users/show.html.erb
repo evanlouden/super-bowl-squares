@@ -26,6 +26,7 @@
     <div class="flex flex-col justify-between gap-4">
       <%= button_to "Find Game", new_find_game_path, method: :get, class: "button w-full" %>
       <%= button_to "Create Game", new_game_path, method: :get, class: "button w-full" %>
+      <%= link_to "Edit nickname", edit_profile_path, class: "button w-full text-center", data: { turbo: false } %>
       <% if current_user.admin? %>
         <%= button_to "Scores", scores_path, method: :get, class: "button w-full", data: { turbo: false } %>
       <% end %>
