@@ -1,36 +1,52 @@
-<% if current_user.all_games.any? %>
-  <div class="container max-w-sm p-4 mx-auto bg-white border rounded shadow-md">
-    <div class="mb-4">
-      <h2 class="flex justify-center text-2xl font-bold">Games</h2>
-      <% current_user.all_games.each do |game| %>
-        <div class="flex items-center p-2 border-b border-gray-700 last:border-b-0">
-          <%= button_to game.share_code, game_path(game.share_code), method: :get, class: "button" %>
-          <div class="ml-4 text-sm italic text-gray-600">
-            <% if game.users.any? %>
-              <%= game.users.map(&:name).uniq.sort.join(", ") %>
-            <% else %>
-              No players yet
+<div class="container max-w-sm mx-auto">
+  <% if current_user.all_games.any? %>
+    <div class="p-4 bg-white border rounded shadow-md">
+      <div>
+        <h2 class="flex justify-center mb-3 text-2xl font-bold">Games</h2>
+        <% current_user.all_games.each do |game| %>
+          <div class="flex items-center p-2 border-b border-gray-700 last:border-b-0">
+            <%= button_to game.share_code, game_path(game.share_code), method: :get, class: "button" %>
+            <div class="ml-4 text-sm italic text-gray-600">
+              <% if game.users.any? %>
+                <%= game.users.map(&:name).uniq.sort.join(", ") %>
+              <% else %>
+                No players yet
+              <% end %>
+            </div>
+            <% if game.user == current_user %>
+              <%= button_to "Delete", game_path(game.share_code), method: :delete, data: { turbo_confirm: "Delete this game?" }, class: "text-sm text-red-500", form: { class: "ml-auto" } %>
             <% end %>
           </div>
-          <% if game.user == current_user %>
-            <%= button_to "Delete", game_path(game.share_code), method: :delete, data: { turbo_confirm: "Delete this game?" }, class: "text-red-500 text-sm", form: { class: "ml-auto" } %>
-          <% end %>
-        </div>
-      <% end %>
-    </div>
-  </div>
-<% end %>
-
-<div class="container max-w-sm p-4 mx-auto mt-4 bg-white border rounded shadow-md">
-  <%= turbo_frame_tag :user_show_form do %>
-    <div class="flex flex-col justify-between gap-4">
-      <%= button_to "Find game", new_find_game_path, method: :get, class: "button w-full" %>
-      <%= button_to "Create game", new_game_path, method: :get, class: "button w-full" %>
-      <%= link_to "Edit nickname", edit_profile_path, class: "button w-full text-center", data: { turbo: false } %>
-      <% if current_user.admin? %>
-        <%= button_to "Scores", scores_path, method: :get, class: "button w-full", data: { turbo: false } %>
-      <% end %>
-      <%= button_to 'Sign out', destroy_user_session_path, method: :delete, class: "button button-red w-full", data: { turbo: false } %>
+        <% end %>
+      </div>
     </div>
   <% end %>
+
+  <div class="p-4 mt-4 bg-white border rounded shadow-md">
+    <%= turbo_frame_tag :user_show_form do %>
+      <h1 class="mb-1 text-2xl font-bold">Welcome, <%= current_user.name %></h1>
+      <p class="mb-5 text-sm text-gray-600">What would you like to do?</p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <%= button_to "Create game", new_game_path, method: :get, class: "button w-full" %>
+        <%= button_to "Find game", new_find_game_path, method: :get, class: "w-full px-4 py-2 text-blue-600 bg-white border border-blue-500 rounded hover:bg-blue-50" %>
+      </div>
+
+      <div class="pt-4 mt-6 border-t border-gray-200">
+        <h2 class="mb-3 text-sm font-semibold text-gray-500">Account</h2>
+        <%= link_to "Edit nickname", edit_profile_path, class: "text-blue-600 hover:underline", data: { turbo: false } %>
+      </div>
+
+      <% if current_user.admin? %>
+        <div class="pt-4 mt-6 border-t border-gray-200">
+          <h2 class="mb-3 text-sm font-semibold text-gray-500">Admin tools</h2>
+          <%= button_to "Scores", scores_path, method: :get, class: "w-full px-4 py-2 text-blue-600 bg-white border border-blue-500 rounded hover:bg-blue-50", data: { turbo: false } %>
+        </div>
+      <% end %>
+
+      <div class="pt-4 mt-6 text-center border-t border-gray-200">
+        <%= button_to 'Sign out', destroy_user_session_path, method: :delete, class: "text-sm text-gray-500 hover:text-gray-700 hover:underline", data: { turbo: false } %>
+      </div>
+    <% end %>
+  </div>
 </div>
