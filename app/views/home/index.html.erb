@@ -10,6 +10,12 @@
       <div class="my-4">
         <%= link_to "Sign up", new_user_registration_path, class: "button" %>
       </div>
+      <div class="flex items-center w-full max-w-xs gap-3 my-2 text-sm text-white">
+        <div class="flex-1 border-t border-white/50"></div>
+        <span>or</span>
+        <div class="flex-1 border-t border-white/50"></div>
+      </div>
+      <%= render "shared/google_auth_button", label: "Continue with Google" %>
     <% end %>
     <div class="flex flex-col max-w-sm mx-auto my-4" data-controller="toggle">
       <div class="flex justify-center text-lg text-white cursor-pointer" data-action="click->toggle#toggleVisible">
