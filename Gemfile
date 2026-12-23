@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-ruby "~> 3.4.0"
+ruby "~> 4.0.0"
 
 # Rails 7.1 passes the removed `quirks_mode` keyword to JSON 3.x.
 gem "json", "< 3"
