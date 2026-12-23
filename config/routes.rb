@@ -1,6 +1,10 @@
 Rails.application.routes.draw do
   root "home#index"
-  devise_for :users, controllers: {registrations: "registrations", sessions: "sessions"}
+  devise_for :users, controllers: {
+    registrations: "registrations",
+    sessions: "sessions",
+    omniauth_callbacks: "omniauth_callbacks"
+  }
 
   resources :find_games, only: [:new, :index]
   resources :games, only: [:show, :new, :create, :destroy]
