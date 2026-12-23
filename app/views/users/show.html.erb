@@ -1,33 +1,33 @@
+<% games = current_user.all_games %>
+
 <div class="container max-w-sm mx-auto">
-  <% if current_user.all_games.any? %>
-    <div class="p-4 bg-white border rounded shadow-md">
-      <div>
-        <h2 class="flex justify-center mb-3 text-2xl font-bold">Games</h2>
-        <% current_user.all_games.each do |game| %>
-          <div class="flex items-center p-2 border-b border-gray-700 last:border-b-0">
-            <%= button_to game.share_code, game_path(game.share_code), method: :get, class: "button" %>
-            <div class="ml-4 text-sm italic text-gray-600">
-              <% if game.users.any? %>
-                <%= game.users.map(&:name).uniq.sort.join(", ") %>
-              <% else %>
-                No players yet
+  <div class="p-4 bg-white border rounded shadow-md">
+    <%= turbo_frame_tag :user_show_form do %>
+      <h1 class="mb-3 text-2xl font-bold">Games</h1>
+
+      <% if games.any? %>
+        <div class="border-t border-gray-200">
+          <% games.each do |game| %>
+            <div class="flex items-center p-2 border-b border-gray-700 last:border-b-0">
+              <%= button_to game.share_code, game_path(game.share_code), method: :get, class: "button" %>
+              <div class="ml-4 text-sm italic text-gray-600">
+                <% if game.users.any? %>
+                  <%= game.users.map(&:name).uniq.sort.join(", ") %>
+                <% else %>
+                  No players yet
+                <% end %>
+              </div>
+              <% if game.user == current_user %>
+                <%= button_to "Delete", game_path(game.share_code), method: :delete, data: { turbo_confirm: "Delete this game?" }, class: "text-sm text-red-500", form: { class: "ml-auto" } %>
               <% end %>
             </div>
-            <% if game.user == current_user %>
-              <%= button_to "Delete", game_path(game.share_code), method: :delete, data: { turbo_confirm: "Delete this game?" }, class: "text-sm text-red-500", form: { class: "ml-auto" } %>
-            <% end %>
-          </div>
-        <% end %>
-      </div>
-    </div>
-  <% end %>
+          <% end %>
+        </div>
+      <% else %>
+        <p class="py-3 text-sm text-gray-600">No games yet. Create one or find one to get started.</p>
+      <% end %>
 
-  <div class="p-4 mt-4 bg-white border rounded shadow-md">
-    <%= turbo_frame_tag :user_show_form do %>
-      <h1 class="mb-1 text-2xl font-bold">Welcome, <%= current_user.name %></h1>
-      <p class="mb-5 text-sm text-gray-600">What would you like to do?</p>
-
-      <div class="grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-2 gap-3 pt-4 mt-4 border-t border-gray-200">
         <%= button_to "Create game", new_game_path, method: :get, class: "button w-full" %>
         <%= button_to "Find game", new_find_game_path, method: :get, class: "w-full px-4 py-2 text-blue-600 bg-white border border-blue-500 rounded hover:bg-blue-50" %>
       </div>
