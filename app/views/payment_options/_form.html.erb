@@ -7,7 +7,7 @@
 <div class="mb-4">
   <%= f.label :payment_method, class: "block text-sm text-gray-700 font-medium" %>
   <%= f.select :payment_method,
-    PaymentOption::PAYMENT_METHODS.map { |method| [method.titleize, method] }, { prompt: "Select Payment Method" },
+    PaymentOption::PAYMENT_METHODS.map { |method| [method.humanize, method] }, { prompt: "Select payment method" },
     class: "text-black block w-full mt-1 rounded-md bg-gray-100 border-transparent focus:border-gray-500 focus:bg-white focus:ring-0" %>
 </div>
 
