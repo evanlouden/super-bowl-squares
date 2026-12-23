@@ -39,9 +39,11 @@ Devise.setup do |config|
   require 'devise/orm/active_record'
   require 'omniauth/rails_csrf_protection'
 
+  google_credentials = Rails.application.credentials[:google] || Rails.application.credentials[:google_auth] || {}
+
   config.omniauth :google_oauth2,
-    ENV["GOOGLE_CLIENT_ID"] || Rails.application.credentials.dig(:google, :client_id),
-    ENV["GOOGLE_CLIENT_SECRET"] || Rails.application.credentials.dig(:google, :client_secret),
+    ENV["GOOGLE_CLIENT_ID"] || google_credentials[:client_id],
+    ENV["GOOGLE_CLIENT_SECRET"] || google_credentials[:client_secret],
     scope: "email,profile",
     prompt: "select_account"
 

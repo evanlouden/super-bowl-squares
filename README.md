@@ -23,7 +23,8 @@ bundle exec rspec
 
 Email/password signup remains available. To enable Google sign-in locally or in
 production, create a Google OAuth web application and set these environment
-variables, or add the same values to Rails credentials under `google`:
+variables, or add the same values to Rails credentials under `google` (the app
+also accepts `google_auth`):
 
 ```sh
 GOOGLE_CLIENT_ID=your-client-id

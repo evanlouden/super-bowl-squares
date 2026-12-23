@@ -9,6 +9,9 @@ class OmniauthCallbacksController < Devise::OmniauthCallbacksController
   end
 
   def failure
+    error_type = request.env["omniauth.error.type"]
+    error = request.env["omniauth.error"]
+    Rails.logger.warn("Google OAuth failure: #{error_type}#{": #{error.message}" if error}")
     redirect_to new_user_session_path, alert: "Google sign-in was cancelled or failed."
   end
 end
