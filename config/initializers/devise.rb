@@ -37,6 +37,15 @@ Devise.setup do |config|
   # :mongoid (bson_ext recommended) by default. Other ORMs may be
   # available as additional gems.
   require 'devise/orm/active_record'
+  require 'omniauth/rails_csrf_protection'
+
+  google_credentials = Rails.application.credentials[:google] || Rails.application.credentials[:google_auth] || {}
+
+  config.omniauth :google_oauth2,
+    ENV["GOOGLE_CLIENT_ID"] || google_credentials[:client_id],
+    ENV["GOOGLE_CLIENT_SECRET"] || google_credentials[:client_secret],
+    scope: "email,profile",
+    prompt: "select_account"
 
   # ==> Configuration for any authentication mechanism
   # Configure which keys are used when authenticating a user. The default is

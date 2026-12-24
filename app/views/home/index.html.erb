@@ -1,7 +1,7 @@
 <div class="container mx-auto">
   <div class="flex flex-col items-center justify-center h-screen">
     <div class="my-4">
-      <h1 class="text-4xl text-white kanit-extrabold-italic">Super Bowl Squares</h1>
+      <h1 class="text-4xl text-white kanit-extrabold-italic">Super bowl squares</h1>
     </div>
     <%= turbo_frame_tag :login, class: "flex flex-col items-center justify-center" do %>
       <div class="my-4">
@@ -10,6 +10,12 @@
       <div class="my-4">
         <%= link_to "Sign up", new_user_registration_path, class: "button" %>
       </div>
+      <div class="flex items-center w-full max-w-xs gap-3 my-2 text-sm text-white">
+        <div class="flex-1 border-t border-white/50"></div>
+        <span>or</span>
+        <div class="flex-1 border-t border-white/50"></div>
+      </div>
+      <%= render "shared/google_auth_button", label: "Continue with Google" %>
     <% end %>
     <div class="flex flex-col max-w-sm mx-auto my-4" data-controller="toggle">
       <div class="flex justify-center text-lg text-white cursor-pointer" data-action="click->toggle#toggleVisible">
@@ -28,8 +34,8 @@
           <li>Create a new game or join an existing one using a share code.</li>
           <li>Invite others to join using the share code.</li>
           <li>Players buy squares on the game board.</li>
-          <li>Add payment options. <span class="italic"> (Game creator only)</span></li>
-          <li>Track payments and winnings below the game board. <span class="italic"> (Game creator only)</span></li>
+          <li>Add payment options. <span class="italic"> (game creator only)</span></li>
+          <li>Track payments and winnings below the game board. <span class="italic"> (game creator only)</span></li>
           <li>Watch the game and see if you win based on the score!</li>
         </ol>
       </div>

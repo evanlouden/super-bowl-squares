@@ -1,0 +1,14 @@
+<div class="w-full max-w-xs my-4">
+  <%= button_to user_google_oauth2_omniauth_authorize_path,
+    method: :post,
+    class: "flex items-center justify-center w-full gap-3 px-4 py-3 font-medium text-gray-800 bg-white border border-gray-400 rounded shadow-sm hover:bg-gray-50",
+    data: { turbo: false } do %>
+    <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24">
+      <path fill="#4285F4" d="M21.35 12.27c0-.79-.07-1.55-.23-2.27H12v4.3h5.21c-.22 1.43-1.04 2.64-2.22 3.45v2.86h3.58c2.09-1.92 3.28-4.74 3.28-8.34Z"/>
+      <path fill="#34A853" d="M12 21.75c2.97 0 5.46-.98 7.28-2.66l-3.58-2.86c-.98.66-2.23 1.05-3.7 1.05-2.85 0-5.27-1.93-6.14-4.52H2.16v2.95A11 11 0 0 0 12 21.75Z"/>
+      <path fill="#FBBC05" d="M5.86 12.76a6.6 6.6 0 0 1-.36-2.06c0-.71.12-1.4.36-2.06V5.69H2.16A9.75 9.75 0 0 0 1 10.7c0 1.58.38 3.08 1.16 4.41l3.7-2.35Z"/>
+      <path fill="#EA4335" d="M12 4.12c1.62 0 3.08.56 4.23 1.66l3.17-3.17C17.45.85 14.97 0 12 0A11 11 0 0 0 2.16 5.69l3.7 2.95C6.73 6.05 9.15 4.12 12 4.12Z"/>
+    </svg>
+    <span><%= label %></span>
+  <% end %>
+</div>

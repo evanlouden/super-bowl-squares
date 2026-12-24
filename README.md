@@ -1,24 +1,44 @@
-# README
+# Super Bowl Squares
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rails application for creating and playing Super Bowl squares games.
 
-Things you may want to cover:
+## Local development
 
-* Ruby version
+The project uses Ruby 4.0.7 and Node 23.11.0 through Mise. PostgreSQL and Redis
+are required locally.
 
-* System dependencies
+```sh
+mise install
+bin/setup
+bin/dev
+```
 
-* Configuration
+Run the test suite with:
 
-* Database creation
+```sh
+bundle exec rspec
+```
 
-* Database initialization
+## Google sign-in
 
-* How to run the test suite
+Email/password signup remains available. To enable Google sign-in locally or in
+production, create a Google OAuth web application and set these environment
+variables, or add the same values to Rails credentials under `google` (the app
+also accepts `google_auth`):
 
-* Services (job queues, cache servers, search engines, etc.)
+```sh
+GOOGLE_CLIENT_ID=your-client-id
+GOOGLE_CLIENT_SECRET=your-client-secret
+```
 
-* Deployment instructions
+Register these authorized redirect URIs with Google:
 
-* ...
+```text
+http://localhost:3000/users/auth/google_oauth2/callback
+https://your-production-host/users/auth/google_oauth2/callback
+```
+
+Google accounts must return a verified email address. If that email already has
+an account in the current season, the Google identity is linked to it; otherwise
+a new account is created. Seasonal data resets can continue to remove users and
+games between Super Bowl seasons.
