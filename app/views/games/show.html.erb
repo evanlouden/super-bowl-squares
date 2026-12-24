@@ -49,7 +49,7 @@
   <div class="flex items-center justify-center w-10/12 mx-auto mb-4">
     <%= render CardComponent.new do  %>
       <div class="flex p-1">
-        <span class="font-light">Game reference:</span> <span class="ml-2 font-bold"><%= @decorated_game.game_reference %></span>
+        <span class="font-light">Share code:</span> <span class="ml-2 font-bold"><%= @decorated_game.game_reference %></span>
       </div>
       <%= turbo_frame_tag(:payment_options, class: "flex flex-col") do %>
         <% @decorated_game.user.payment_options.each do |payment_option| %>
