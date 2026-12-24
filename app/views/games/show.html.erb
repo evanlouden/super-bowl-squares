@@ -49,7 +49,7 @@
   <div class="flex items-center justify-center w-10/12 mx-auto mb-4">
     <%= render CardComponent.new do  %>
       <div class="flex p-1">
-        <span class="font-light">Share code:</span> <span class="ml-2 font-bold"><%= @decorated_game.share_code %></span>
+        <span class="font-light">Game reference:</span> <span class="ml-2 font-bold"><%= @decorated_game.game_reference %></span>
       </div>
       <%= turbo_frame_tag(:payment_options, class: "flex flex-col") do %>
         <% @decorated_game.user.payment_options.each do |payment_option| %>
@@ -68,7 +68,7 @@
 
   <div class="flex items-center justify-around w-10/12 mx-auto mb-4">
     <% if @decorated_game.user == current_user %>
-      <%= button_to "Lock squares and assign numbers", lock_game_path(@decorated_game.share_code), method: :patch, class: "button button-red border border-white", data: { turbo_confirm: "Lock this game? This cannot be undone." } %>
+      <%= button_to "Lock squares and assign numbers", lock_game_path(@decorated_game.game_reference), method: :patch, class: "button button-red border border-white", data: { turbo_confirm: "Lock this game? This cannot be undone." } %>
     <% end %>
   </div>
 <% end %>

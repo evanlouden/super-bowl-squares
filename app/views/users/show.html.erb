@@ -25,7 +25,7 @@
         <div class="border-t border-gray-200">
           <% games.each do |game| %>
             <div class="flex items-center p-2 border-b border-gray-700 last:border-b-0">
-              <%= button_to game.share_code, game_path(game.share_code), method: :get, class: "button" %>
+              <%= button_to game.game_reference, game_path(game.game_reference), method: :get, class: "button" %>
               <div class="ml-4 text-sm italic text-gray-600">
                 <% if game.users.any? %>
                   <%= game.users.map(&:name).uniq.sort.join(", ") %>
@@ -34,7 +34,7 @@
                 <% end %>
               </div>
               <% if game.user == current_user %>
-                <%= button_to "Delete", game_path(game.share_code), method: :delete, data: { turbo_confirm: "Delete this game?" }, class: "text-sm text-red-500", form: { class: "ml-auto" } %>
+                <%= button_to "Delete", game_path(game.game_reference), method: :delete, data: { turbo_confirm: "Delete this game?" }, class: "text-sm text-red-500", form: { class: "ml-auto" } %>
               <% end %>
             </div>
           <% end %>

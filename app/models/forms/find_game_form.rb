@@ -3,21 +3,21 @@
 class Forms::FindGameForm
   include ActiveModel::Model
 
-  attr_accessor :share_code
+  attr_accessor :game_reference
 
-  validate :valid_share_code
+  validate :valid_game_reference
 
   def game
-    @game ||= Game.find_by(share_code: normalized_share_code)
+    @game ||= Game.find_by(game_reference: normalized_game_reference)
   end
 
-  def valid_share_code
-    errors.add(:share_code, "is invalid") unless game.present?
+  def valid_game_reference
+    errors.add(:game_reference, "is invalid") unless game.present?
   end
 
   private
 
-  def normalized_share_code
-    share_code.upcase.squish
+  def normalized_game_reference
+    game_reference.to_s.upcase.squish
   end
 end

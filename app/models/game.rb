@@ -8,7 +8,7 @@ class Game < ApplicationRecord
   validates :square_price, presence: true, numericality: { greater_than: 0 }
   validate :payout_sum_must_equal_100
 
-  before_create :create_share_code
+  before_create :create_game_reference
 
   def x_headers
     headers.where(axis: "x").order(:position)
@@ -42,10 +42,10 @@ class Game < ApplicationRecord
     squares.where.not(user: nil).size
   end
 
-  def create_share_code
-    self.share_code = ShareCodeGenerator.build
-    while Game.exists?(share_code: share_code)
-      self.share_code = ShareCodeGenerator.build
+  def create_game_reference
+    self.game_reference = ShareCodeGenerator.build
+    while Game.exists?(game_reference: game_reference)
+      self.game_reference = ShareCodeGenerator.build
     end
   end
 end
