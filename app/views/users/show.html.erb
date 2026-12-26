@@ -21,32 +21,32 @@
     <%= turbo_frame_tag :user_show_form do %>
       <h1 class="mb-3 text-2xl font-bold">Games</h1>
 
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <%= button_to "Create game", new_game_path, method: :get, class: "button w-full" %>
+        <%= button_to "Find game", new_find_game_path, method: :get, class: "w-full px-4 py-2 text-blue-600 bg-white border border-blue-500 rounded hover:bg-blue-50" %>
+      </div>
+
       <% if games.any? %>
         <div class="border-t border-gray-200">
           <% games.each do |game| %>
-            <div class="flex items-center p-2 border-b border-gray-700 last:border-b-0">
-              <%= button_to game.share_code, game_path(game.share_code), method: :get, class: "button" %>
-              <div class="ml-4 text-sm italic text-gray-600">
+            <div class="grid grid-cols-2 gap-3 py-3 border-b border-gray-700 last:border-b-0">
+              <%= button_to game.game_reference, game_path(game.game_reference), method: :get, class: "button w-full", form: { class: "w-full" } %>
+              <% if game.user == current_user %>
+                <%= button_to "Delete", game_path(game.game_reference), method: :delete, data: { turbo_confirm: "Delete this game?" }, class: "w-full px-4 py-2 text-red-600 bg-white border border-red-500 rounded hover:bg-red-50", form: { class: "w-full" } %>
+              <% end %>
+              <div class="col-span-2 text-sm italic text-gray-600">
                 <% if game.users.any? %>
                   <%= game.users.map(&:name).uniq.sort.join(", ") %>
                 <% else %>
                   No players yet
                 <% end %>
               </div>
-              <% if game.user == current_user %>
-                <%= button_to "Delete", game_path(game.share_code), method: :delete, data: { turbo_confirm: "Delete this game?" }, class: "text-sm text-red-500", form: { class: "ml-auto" } %>
-              <% end %>
             </div>
           <% end %>
         </div>
       <% else %>
         <p class="py-3 text-sm text-gray-600">No games yet. Create one or find one to get started.</p>
       <% end %>
-
-      <div class="grid grid-cols-2 gap-3 pt-4 mt-4 border-t border-gray-200">
-        <%= button_to "Create game", new_game_path, method: :get, class: "button w-full" %>
-        <%= button_to "Find game", new_find_game_path, method: :get, class: "w-full px-4 py-2 text-blue-600 bg-white border border-blue-500 rounded hover:bg-blue-50" %>
-      </div>
 
     <% end %>
   </div>
