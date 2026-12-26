@@ -29,7 +29,7 @@
       <% if games.any? %>
         <div class="border-t border-gray-200">
           <% games.each do |game| %>
-            <div class="grid grid-cols-2 gap-3 p-2 border-b border-gray-700 last:border-b-0">
+            <div class="grid grid-cols-2 gap-3 py-3 border-b border-gray-700 last:border-b-0">
               <%= button_to game.game_reference, game_path(game.game_reference), method: :get, class: "button w-full", form: { class: "w-full" } %>
               <% if game.user == current_user %>
                 <%= button_to "Delete", game_path(game.game_reference), method: :delete, data: { turbo_confirm: "Delete this game?" }, class: "w-full px-4 py-2 text-red-600 bg-white border border-red-500 rounded hover:bg-red-50", form: { class: "w-full" } %>
