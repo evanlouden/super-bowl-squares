@@ -21,6 +21,11 @@
     <%= turbo_frame_tag :user_show_form do %>
       <h1 class="mb-3 text-2xl font-bold">Games</h1>
 
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <%= button_to "Create game", new_game_path, method: :get, class: "button w-full" %>
+        <%= button_to "Find game", new_find_game_path, method: :get, class: "w-full px-4 py-2 text-blue-600 bg-white border border-blue-500 rounded hover:bg-blue-50" %>
+      </div>
+
       <% if games.any? %>
         <div class="border-t border-gray-200">
           <% games.each do |game| %>
@@ -42,11 +47,6 @@
       <% else %>
         <p class="py-3 text-sm text-gray-600">No games yet. Create one or find one to get started.</p>
       <% end %>
-
-      <div class="grid grid-cols-2 gap-3 pt-4 mt-4 border-t border-gray-200">
-        <%= button_to "Create game", new_game_path, method: :get, class: "button w-full" %>
-        <%= button_to "Find game", new_find_game_path, method: :get, class: "w-full px-4 py-2 text-blue-600 bg-white border border-blue-500 rounded hover:bg-blue-50" %>
-      </div>
 
     <% end %>
   </div>
